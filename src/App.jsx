@@ -13,6 +13,9 @@ import RiwayatTransaksi from './pages/RiwayatTransaksi'
 import DetailTransaksi from './pages/DetailTransaksi'
 import { initialMaterials } from './data/materials'
 import { ToastProvider } from './components/ui/ToastProvider'
+import { AuthProvider } from './context/AuthContext'
+import ProtectedRoute from './components/auth/ProtectedRoute'
+import Login from './pages/Login'
 
 function Placeholder({ title }) {
   return (
@@ -32,9 +35,11 @@ function App() {
   const [stockTransactions, setStockTransactions] = useState([])
 
   return (
-    <ToastProvider>
-      <Routes>
-        <Route element={<AppLayout />}>
+    <AuthProvider>
+      <ToastProvider>
+        <Routes>
+          <Route path="/login" element={<Login />} />
+          <Route element={<ProtectedRoute><AppLayout /></ProtectedRoute>}>
           <Route
             path="/"
             element={<Dashboard materials={materials} stockTransactions={stockTransactions} />}
@@ -100,9 +105,10 @@ function App() {
             path="/ai-assistant"
             element={<Placeholder title="AI Stock Assistant" />}
           />
-        </Route>
-      </Routes>
-    </ToastProvider>
+          </Route>
+        </Routes>
+      </ToastProvider>
+    </AuthProvider>
   )
 }
 
